@@ -1,29 +1,26 @@
 /**
- * Xget - High-performance acceleration engine for developer resources
- * Copyright (C) Xi Xu
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ * Configuration object for different platform URLs and path transformations
+ * @type {Object.<string, {base: string, transform: function(string): string}>}
  */
-
-/**
- * Compatibility exports for platform configuration and routing helpers.
- *
- * New code should prefer:
- * - `src/config/platform-catalog.js` for base URL data
- * - `src/routing/platform-index.js` for matching order
- * - `src/routing/platform-transformers.js` for path normalization
- */
-export { PLATFORM_CATALOG, PLATFORMS } from './platform-catalog.js';
-export { SORTED_PLATFORMS } from '../routing/platform-index.js';
-export { transformPath } from '../routing/platform-transformers.js';
+export const PLATFORMS = {
+	/** @type {{base: string, transform: function(string): string}} GitHub configuration */
+	gh: {
+		base: 'https://raw.githubusercontent.com',
+		transform: (path) => path.replace(/^\/gh\//, '/'),
+	},
+	/** @type {{base: string, transform: function(string): string}} GitLab configuration */
+	gl: {
+		base: 'https://gitlab.com',
+		transform: (path) => path.replace(/^\/gl\//, '/') + '/raw',
+	},
+	/** @type {{base: string, transform: function(string): string}} HuggingFace configuration */
+	hf: {
+		base: 'https://huggingface.co',
+		transform: (path) => path.replace(/^\/hf\//, '/'),
+	},
+	/** @type {{base: string, transform: function(string): string}} Kaggle configuration */
+	kg: {
+		base: 'https://www.kaggle.com',
+		transform: (path) => path.replace(/^\/kg\//, '/'),
+	},
+};
