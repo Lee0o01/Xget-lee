@@ -1,80 +1,128 @@
-# Code of Conduct
+# Contributor Covenant Code of Conduct
 
-## Our commitment
+## Our Pledge
 
-Xget aims to be a welcoming, respectful, and technically constructive open
-source project. Contributors, maintainers, and community members are expected to
-help create an environment where people can ask questions, share ideas, and
-collaborate without harassment or hostility.
+We as members, contributors, and leaders pledge to make participation in our
+community a harassment-free experience for everyone, regardless of age, body
+size, visible or invisible disability, ethnicity, sex characteristics, gender
+identity and expression, level of experience, education, socio-economic status,
+nationality, personal appearance, race, religion, or sexual identity
+and orientation.
+
+We pledge to act and interact in ways that contribute to an open, welcoming,
+diverse, inclusive, and healthy community.
+
+## Our Standards
+
+Examples of behavior that contributes to a positive environment for our
+community include:
+
+* Demonstrating empathy and kindness toward other people
+* Being respectful of differing opinions, viewpoints, and experiences
+* Giving and gracefully accepting constructive feedback
+* Accepting responsibility and apologizing to those affected by our mistakes,
+  and learning from the experience
+* Focusing on what is best not just for us as individuals, but for the
+  overall community
+
+Examples of unacceptable behavior include:
+
+* The use of sexualized language or imagery, and sexual attention or
+  advances of any kind
+* Trolling, insulting or derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information, such as a physical or email
+  address, without their explicit permission
+* Other conduct which could reasonably be considered inappropriate in a
+  professional setting
+
+## Enforcement Responsibilities
+
+Community leaders are responsible for clarifying and enforcing our standards of
+acceptable behavior and will take appropriate and fair corrective action in
+response to any behavior that they deem inappropriate, threatening, offensive,
+or harmful.
+
+Community leaders have the right and responsibility to remove, edit, or reject
+comments, commits, code, wiki edits, issues, and other contributions that are
+not aligned to this Code of Conduct, and will communicate reasons for moderation
+decisions when appropriate.
 
 ## Scope
 
-This code of conduct applies to project spaces, including:
+This Code of Conduct applies within all community spaces, and also applies when
+an individual is officially representing the community in public spaces.
+Examples of representing our community include using an official e-mail address,
+posting via an official social media account, or acting as an appointed
+representative at an online or offline event.
 
-- GitHub issues, pull requests, reviews, and discussions
-- Documentation, examples, and other repository content
-- Community spaces or events that are explicitly presented as part of Xget
+## Enforcement
 
-## Expected behavior
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported to the community leaders responsible for enforcement at
+i@xi-xu.me.
+All complaints will be reviewed and investigated promptly and fairly.
 
-- Be respectful and professional, even in disagreement
-- Focus feedback on code, design, documentation, and behavior, not on people
-- Share context, evidence, and reproduction steps when raising concerns
-- Welcome contributors with different backgrounds, skill levels, and use cases
-- Accept constructive feedback and course-correction gracefully
+All community leaders are obligated to respect the privacy and security of the
+reporter of any incident.
 
-## Unacceptable behavior
+## Enforcement Guidelines
 
-- Harassment, intimidation, threats, or personal attacks
-- Discriminatory or demeaning language
-- Deliberate disruption, trolling, or bad-faith engagement
-- Publishing private information without explicit permission
-- Sexualized language or imagery in project spaces
-- Repeatedly ignoring project rules, review boundaries, or moderator direction
+Community leaders will follow these Community Impact Guidelines in determining
+the consequences for any action they deem in violation of this Code of Conduct:
 
-## Enforcement responsibilities
+### 1. Correction
 
-Project maintainers are responsible for clarifying and enforcing these
-standards. They may take any action they consider appropriate to protect the
-community, including editing or removing content, closing discussions, rejecting
-contributions, temporarily restricting participation, or permanently banning a
-participant from project spaces.
+**Community Impact**: Use of inappropriate language or other behavior deemed
+unprofessional or unwelcome in the community.
 
-## Reporting concerns
+**Consequence**: A private, written warning from community leaders, providing
+clarity around the nature of the violation and an explanation of why the
+behavior was inappropriate. A public apology may be requested.
 
-If you experience or witness behavior that violates this code of conduct, report
-it privately to the maintainer using the contact information published on the
-maintainer contact page:
+### 2. Warning
 
-- <https://xi-xu.me/#contact>
+**Community Impact**: A violation through a single incident or series
+of actions.
 
-Please include:
+**Consequence**: A warning with consequences for continued behavior. No
+interaction with the people involved, including unsolicited interaction with
+those enforcing the Code of Conduct, for a specified period of time. This
+includes avoiding interactions in community spaces as well as external channels
+like social media. Violating these terms may lead to a temporary or
+permanent ban.
 
-- A description of what happened
-- Links, screenshots, or other relevant evidence
-- When and where the incident occurred
-- Any immediate safety or privacy concerns
+### 3. Temporary Ban
 
-If the report concerns the current primary maintainer, use another private
-contact method listed on the same contact page, or GitHub's site-wide reporting
-tools when the incident took place on GitHub.
+**Community Impact**: A serious violation of community standards, including
+sustained inappropriate behavior.
 
-## Enforcement process
+**Consequence**: A temporary ban from any sort of interaction or public
+communication with the community for a specified period of time. No public or
+private interaction with the people involved, including unsolicited interaction
+with those enforcing the Code of Conduct, is allowed during this period.
+Violating these terms may lead to a permanent ban.
 
-- Reports will be reviewed as confidentially as practical
-- Maintainers will investigate in good faith and evaluate context carefully
-- Outcomes may include a warning, content removal, temporary restriction, or
-  permanent ban
-- Retaliation against someone for making a good-faith report is itself a code of
-  conduct violation
+### 4. Permanent Ban
 
-## Project responsibility
+**Community Impact**: Demonstrating a pattern of violation of community
+standards, including sustained inappropriate behavior,  harassment of an
+individual, or aggression toward or disparagement of classes of individuals.
 
-Maintainers are expected to apply this policy fairly and consistently. Not every
-disagreement is a code of conduct violation, but behavior that makes the project
-unsafe, exclusionary, or hostile will be addressed.
+**Consequence**: A permanent ban from any sort of public interaction within
+the community.
 
 ## Attribution
 
-This document is informed by the practices recommended by Open Source Guides and
-other established open source community standards.
+This Code of Conduct is adapted from the [Contributor Covenant][homepage],
+version 2.0, available at
+https://www.contributor-covenant.org/version/2/0/code_of_conduct.html.
+
+Community Impact Guidelines were inspired by [Mozilla's code of conduct
+enforcement ladder](https://github.com/mozilla/diversity).
+
+[homepage]: https://www.contributor-covenant.org
+
+For answers to common questions about this code of conduct, see the FAQ at
+https://www.contributor-covenant.org/faq. Translations are available at
+https://www.contributor-covenant.org/translations.
