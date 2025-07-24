@@ -1,11 +1,14 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Read the README
+  - name: 📚 项目文档
     url: https://github.com/xixu-me/Xget/blob/main/README.md
-    about: Check supported platforms, usage examples, and deployment options first.
-  - name: Contributing Guide
-    url: https://github.com/xixu-me/Xget/blob/main/CONTRIBUTING.md
-    about: Learn how to prepare a bug report or pull request.
-  - name: Maintainer contact page
-    url: https://xi-xu.me/#contact
-    about: Use a private contact path for sensitive or non-public matters.
+    about: 查看完整的项目文档和使用指南
+  - name: 💬 讨论区
+    url: https://github.com/xixu-me/Xget/discussions
+    about: 参与社区讨论，分享使用经验和最佳实践
+  - name: 🌐 公共实例
+    url: https://xget.xi-xu.me
+    about: 访问官方公共实例，开箱即用
+  - name: 🔧 故障排除
+    url: https://github.com/xixu-me/Xget/blob/main/README.md#-故障排除
+    about: 查看常见问题和解决方案

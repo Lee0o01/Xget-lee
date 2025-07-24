@@ -1,132 +1,251 @@
-# Contributing to Xget
+# 贡献指南
 
-Thank you for helping improve Xget. Contributions of all sizes are welcome,
-including bug reports, documentation improvements, test coverage, performance
-investigations, new platform support, and code changes.
+感谢您对 Xget 项目的关注！我们欢迎各种形式的贡献，包括但不限于代码、文档、测试、反馈和建议。
 
-Before you contribute, please read these repository documents:
+## 🤝 贡献方式
 
-- [README](README.md) for project scope, supported platforms, and deployment
-  options
-- [Code of Conduct](CODE_OF_CONDUCT.md) for community expectations
-- [Security Policy](SECURITY.md) for responsible vulnerability reporting
-- [Governance](GOVERNANCE.md) for maintainer roles and decision-making
+### 报告问题
 
-## Ways to contribute
+- 使用 [Issue 模板](https://github.com/xixu-me/Xget/issues/new/choose) 报告 bug 或提出功能请求
+- 搜索现有 issues 避免重复报告
+- 提供详细的重现步骤和环境信息
 
-- Report bugs with a minimal reproduction and clear expected behavior
-- Propose features that improve correctness, usability, observability, or
-  maintainability
-- Improve documentation, examples, or deployment guidance
-- Add or expand automated tests
-- Validate behavior against real clients, registries, or upstream platforms
+### 提交代码
 
-## Before opening an issue
+- Fork 项目到您的 GitHub 账户
+- 创建功能分支 (`git checkout -b feature/amazing-feature`)
+- 提交更改 (`git commit -m 'Add some amazing feature'`)
+- 推送到分支 (`git push origin feature/amazing-feature`)
+- 创建 Pull Request
 
-- Search existing issues and pull requests first to avoid duplicates
-- Keep one report focused on one problem or one proposal
-- Include enough detail for someone else to reproduce the issue
-- Do not use public issues for security vulnerabilities; follow
-  [`SECURITY.md`](SECURITY.md) instead
+### 改进文档
 
-Useful details to include:
+- 修正文档中的错误或不准确信息
+- 添加使用示例和最佳实践
+- 翻译文档到其他语言
+- 改进代码注释和 API 文档
 
-- The request URL or request shape that failed, with secrets removed
-- The upstream platform involved, such as GitHub, npm, Docker Hub, or OpenAI
-- Expected behavior and actual behavior
-- Steps to reproduce the problem
-- Logs, screenshots, or response headers when relevant
-- Your runtime or deployment environment, if it affects the issue
+## 🛠️ 开发环境设置
 
-## Development setup
+### 前置要求
 
-Xget uses Node.js and Wrangler for local development.
+- Node.js 18+
+- npm 或 yarn
+- Git
+- Cloudflare 账户（用于测试部署）
 
-1. Install Node.js 24 and npm.
-2. Install dependencies with `npm ci`.
-3. Start the local worker with `npm run dev`.
-4. Run tests and checks before opening a pull request.
-
-Common commands:
+### 本地开发
 
 ```bash
+# 克隆项目
+git clone https://github.com/xixu-me/Xget.git
+cd Xget
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
 npm run dev
+
+# 运行测试
+npm test
+
+# 代码格式化
+npm run format
+
+# 代码检查
 npm run lint
-npm run format:check
-npm run test:run
-npm run test:coverage
-npm run type-check
 ```
 
-## Repository layout
+### 项目结构
 
-- `src/` contains the Worker entry point, request pipeline, protocol handlers,
-  routing logic, upstream fetch helpers, and shared utilities
-- `test/` contains unit, feature, platform, and integration tests
-- `adapters/` contains deployment adapters for non-Workers targets
-- `docs/` contains longer-form operational and deployment documentation
+```
+Xget/
+├── src/
+│   ├── config/          # 配置文件
+│   │   ├── index.js     # 主配置
+│   │   └── platforms.js # 平台配置
+│   ├── utils/           # 工具函数
+│   └── index.js         # 主入口文件
+├── tests/               # 测试文件
+├── docs/                # 文档
+├── .github/             # GitHub 配置
+│   ├── ISSUE_TEMPLATE/  # Issue 模板
+│   └── workflows/       # CI/CD 工作流
+├── wrangler.toml        # Cloudflare Workers 配置
+├── package.json
+└── README.md
+```
 
-## Pull request workflow
+## 📝 代码规范
 
-1. Fork the repository and create a branch from `main`.
-2. Keep the change focused. Avoid mixing unrelated fixes.
-3. Add or update tests when behavior changes.
-4. Update documentation when user-facing behavior, configuration, or supported
-   platforms change.
-5. Run the local checks listed below before requesting review.
-6. Open a pull request using the repository template and explain the user impact
-   clearly.
+### 代码风格
 
-Required local checks:
+- 使用 2 个空格缩进
+- 使用分号结尾
+- 使用单引号字符串
+- 遵循 ESLint 配置规则
+
+### 命名约定
+
+- 变量和函数使用 camelCase
+- 常量使用 UPPER_SNAKE_CASE
+- 类名使用 PascalCase
+- 文件名使用 kebab-case
+
+### 注释规范
+
+```javascript
+/**
+ * 函数描述
+ * @param {string} param1 - 参数1描述
+ * @param {Object} param2 - 参数2描述
+ * @returns {Promise<Response>} 返回值描述
+ */
+function exampleFunction(param1, param2) {
+  // 实现逻辑
+}
+```
+
+## 🧪 测试
+
+### 测试类型
+
+- **单元测试**: 测试单个函数和模块
+- **集成测试**: 测试组件间的交互
+- **端到端测试**: 测试完整的用户场景
+
+### 运行测试
 
 ```bash
-npm run lint
-npm run format:check
-npm run test:run
-npm run type-check
+# 运行所有测试
+npm test
+
+# 运行特定测试文件
+npm test -- --grep "platform"
+
+# 生成测试覆盖率报告
+npm run test:coverage
 ```
 
-If your change affects routing, headers, cache behavior, retries, security
-controls, or protocol compatibility, include test coverage for that behavior.
+### 编写测试
 
-## Coding expectations
+- 为新功能编写相应的测试
+- 确保测试覆盖率不低于 80%
+- 使用描述性的测试名称
+- 测试边界情况和错误处理
 
-- Follow the existing project structure and naming conventions
-- Prefer small, reviewable changes over large mixed refactors
-- Preserve protocol compatibility for Git, Docker, AI, and package manager
-  traffic
-- Avoid logging secrets, tokens, or private request data
-- Document new platform prefixes and examples in [`README.md`](README.md) when
-  support is added
+## 🚀 提交规范
 
-## Commit messages
+### Commit 消息格式
 
-This repository uses
-[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
-Preferred format:
+使用 [Conventional Commits](https://www.conventionalcommits.org/) 规范：
 
-```text
-type(scope): description
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
 ```
 
-Examples:
+### 类型说明
 
-- `feat(docker): normalize blob redirect handling`
-- `fix(routing): preserve crates search queries`
-- `docs(readme): clarify npm registry setup`
+- `feat`: 新功能
+- `fix`: 修复 bug
+- `docs`: 文档更新
+- `style`: 代码格式化（不影响功能）
+- `refactor`: 代码重构
+- `perf`: 性能优化
+- `test`: 测试相关
+- `chore`: 构建过程或辅助工具的变动
 
-## Review and release expectations
+### 示例
 
-- Maintainers review contributions on a best-effort basis
-- Large design changes should start with an issue before implementation
-- Merged changes may be edited, squashed, or followed up by maintainers to keep
-  the project consistent
-- Acceptance of a contribution does not create an obligation for long-term
-  support, backports, or maintenance
+```bash
+feat(platforms): add support for Bitbucket
+fix(cache): resolve cache invalidation issue
+docs(readme): update installation instructions
+perf(proxy): optimize request handling performance
+```
 
-## Community standards
+## 🔍 Pull Request 流程
 
-By participating in this project, you agree to follow
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Please be respectful, assume good
-intent, and help keep the project welcoming for users and contributors from a
-wide range of backgrounds and experience levels.
+### 提交前检查
+
+- [ ] 代码通过所有测试
+- [ ] 代码符合项目规范
+- [ ] 添加了必要的测试
+- [ ] 更新了相关文档
+- [ ] Commit 消息符合规范
+
+### PR 描述模板
+
+请使用 [PR 模板](.github/pull_request_template.md) 填写详细信息。
+
+### 代码审查
+
+- 所有 PR 需要至少一个维护者的审查
+- 解决审查中提出的问题
+- 保持 PR 的焦点明确，避免混合多个不相关的更改
+
+## 🌟 贡献认可
+
+### 贡献者列表
+
+我们会在 README.md 中维护贡献者列表，感谢每一位贡献者的付出。
+
+### 贡献统计
+
+- 代码贡献会在 GitHub 贡献图中显示
+- 重要贡献会在 Release Notes 中特别提及
+- 长期贡献者可能被邀请成为项目维护者
+
+## 📋 开发任务
+
+### 当前优先级
+
+1. **性能优化**: 提升缓存效率和响应速度
+2. **平台支持**: 添加新的代码托管和包管理平台
+3. **安全增强**: 加强请求验证和安全防护
+4. **监控改进**: 完善性能监控和错误追踪
+
+### 适合新手的任务
+
+查找标有 `good first issue` 标签的 issues，这些通常是：
+
+- 文档改进
+- 简单的 bug 修复
+- 代码格式化
+- 测试用例添加
+
+## 🤔 获取帮助
+
+### 沟通渠道
+
+- **GitHub Issues**: 报告问题和功能请求
+- **GitHub Discussions**: 一般讨论和问答
+- **Email**: 敏感问题可发送至维护者邮箱
+
+### 常见问题
+
+**Q: 如何添加新平台支持？**
+A: 编辑 `src/config/platforms.js` 文件，添加平台配置，然后更新相关文档和测试。
+
+**Q: 如何测试 Cloudflare Workers 功能？**
+A: 使用 `npm run dev` 启动本地开发服务器，或部署到 Cloudflare Workers 测试环境。
+
+**Q: 如何处理跨域问题？**
+A: 检查 CORS 配置，确保允许的源和方法设置正确。
+
+## 📄 许可证
+
+通过贡献代码，您同意您的贡献将在与项目相同的 [GPL-3.0 许可证](LICENSE) 下发布。
+
+## 🙏 致谢
+
+感谢所有为 Xget 项目做出贡献的开发者、测试者和用户。您的支持和反馈是项目持续改进的动力！
+
+---
+
+如果您有任何问题或建议，请随时通过 GitHub Issues 或 Discussions 与我们联系。我们期待您的参与！
