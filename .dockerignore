@@ -1,49 +1,82 @@
 # Dependencies
-node_modules/
-npm-debug.log
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Build outputs
-dist/
-.wrangler/
-wrangler-dist/
+# Testing
+coverage
+.nyc_output
+test-results
 
-# Tests
-test/
-coverage/
-*.test.js
+# Production build
+dist
+build
 
-# Documentation
-*.md
-docs/
-.github/
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# Git
-.git/
-.gitignore
-.gitattributes
-
-# IDE
-.vscode/
-.idea/
+# IDE and editor files
+.vscode
+.idea
 *.swp
 *.swo
 *~
 
-# OS
+# OS generated files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 
-# CI/CD
-.github/workflows/
-
-# Config files not needed in build
-.prettierrc
-.prettierignore
-.eslintrc*
-tsconfig.json
-vitest.config.js
-
-# Misc
+# Logs
+logs
 *.log
-.env
-.env.*
+
+# Git
+.git
+.gitignore
+
+# GitHub
+.github
+
+# Temporary files
+tmp
+temp
+
+# Documentation
+*.md
+!README.md
+
+# Vercel
+.vercel
+vercel.json
+
+# Cloudflare Workers
+wrangler.toml
+
+# ESLint
+.eslintcache
+
+# Package manager
+.npm
+.pnpm-debug.log*
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
